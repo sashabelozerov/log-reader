@@ -1,0 +1,27 @@
+See PROJECT.md for project description.
+
+## Stack
+Ruby on Rails 8, PostgreSQL, AWS S3 (log storage), AWS Athena (optional), SQLite (local metadata index), RSpec
+
+## Key commands
+- `bin/setup` — bootstrap project
+- `bin/dev` — run app locally
+- `bin/rails s` — run server
+- `bundle exec rspec` — run tests
+- `bin/rails db:migrate` — migrate database
+
+## Conventions
+- Standard Rails MVC structure, no service objects yet
+- Use POROs for log parsing and search logic
+- Stream processing for logs (no full in-memory loading)
+- Prefer built-in Rails tools over external gems
+- Minimal frontend (ERB + basic JS, no heavy frameworks)
+- RSpec for tests, FactoryBot for fixtures
+- No new gems without clear need
+
+## Constraints
+- No heavy log platforms like OpenSearch, Loki, ClickHouse
+- No complex ingestion pipelines
+- Optimize for simplicity and low cost over performance
+- System should work in on-demand / session-based mode (no always-on infrastructure required)
+- Don't implement auth
