@@ -1,0 +1,48 @@
+- content_for :title, "Log Search"
+
+%section.mx-auto{style: "max-width: 1100px;"}
+  .mb-4
+    %h1.h2.mb-1 Log Search
+    %p.text-secondary.mb-0 Search local sample logs by time range and message text.
+
+  .card.shadow-sm.mb-4
+    .card-body
+      = form_with url: logs_path, method: :get, local: true, class: "row g-3 align-items-end" do
+        .col-12.col-md-4
+          = label_tag :from, "From", class: "form-label"
+          = datetime_local_field_tag :from, @filters[:from], class: "form-control"
+
+        .col-12.col-md-4
+          = label_tag :to, "To", class: "form-label"
+          = datetime_local_field_tag :to, @filters[:to], class: "form-control"
+
+        .col-12.col-md-4
+          = label_tag :query, "Query", class: "form-label"
+          = text_field_tag :query, @filters[:query], class: "form-control", placeholder: "error, timeout, worker..."
+
+        .col-12.d-flex.gap-2
+          = submit_tag "Search", class: "btn btn-primary"
+          = link_to "Reset", logs_path, class: "btn btn-outline-secondary"
+
+  - if @logs.any?
+    .card.shadow-sm
+      .card-body.p-0
+        .table-responsive
+          %table.table.table-striped.table-hover.mb-0
+            %thead.table-light
+              %tr
+                %th{scope: "col"} Timestamp
+                %th{scope: "col"} Level
+                %th{scope: "col"} Source
+                %th{scope: "col"} Message
+            %tbody
+              - @logs.each do |log|
+                %tr
+                  %td= log.timestamp.strftime("%Y-%m-%d %H:%M:%S")
+                  %td
+                    %span.badge.text-bg-secondary= log.level
+                  %td= log.source
+                  %td= log.message
+  - else
+    .alert.alert-light.border.mb-0{role: "alert"}
+      No logs found for the current filters.

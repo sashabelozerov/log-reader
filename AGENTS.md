@@ -1,7 +1,7 @@
 See PROJECT.md for project description.
 
 ## Stack
-Ruby on Rails 8, PostgreSQL, AWS S3 (log storage), AWS Athena (optional), SQLite (local metadata index), RSpec
+Ruby on Rails 8, Haml, PostgreSQL, AWS S3 (log storage), AWS Athena (optional), SQLite (local metadata index), RSpec
 
 ## Key commands
 - `bin/setup` — bootstrap project
@@ -15,7 +15,10 @@ Ruby on Rails 8, PostgreSQL, AWS S3 (log storage), AWS Athena (optional), SQLite
 - Use POROs for log parsing and search logic
 - Stream processing for logs (no full in-memory loading)
 - Prefer built-in Rails tools over external gems
-- Minimal frontend (ERB + basic JS, no heavy frameworks)
+- Minimal frontend (Haml + basic JS, no heavy frameworks)
+- All new views and partials must use Haml (`.html.haml`), not ERB
+- Haml style: 2-space indentation, `%tag.class` shorthand, Ruby helpers via `=`, control flow via `-`
+- Keep partials small and presentational; avoid embedding non-trivial business logic in templates
 - RSpec for tests, FactoryBot for fixtures
 - No new gems without clear need
 
