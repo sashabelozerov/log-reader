@@ -4,11 +4,10 @@ See PROJECT.md for project description.
 Ruby on Rails 8, Haml, PostgreSQL, AWS S3 (log storage), AWS Athena (optional), SQLite (local metadata index), RSpec
 
 ## Key commands
-- `bin/setup` — bootstrap project
-- `bin/dev` — run app locally
-- `bin/rails s` — run server
-- `bundle exec rspec` — run tests
-- `bin/rails db:migrate` — migrate database
+- `docker compose up --build` — run up locally in docker container
+- `docker compose down` — stop docker container
+- `docker compose run --rm web bundle exec rails db:migrate` - migrate database
+- `docker compose run --rm web bundle exec rspec` — run tests
 
 ## Conventions
 - Standard Rails MVC structure, no service objects yet
