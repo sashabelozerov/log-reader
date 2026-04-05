@@ -1,7 +1,7 @@
 See PROJECT.md for project description.
 
 ## Stack
-Ruby on Rails 8, Haml, PostgreSQL, AWS S3 (log storage), AWS Athena (optional), SQLite (local metadata index), RSpec
+Ruby on Rails 8.1, Haml, PostgreSQL, AWS S3 (log storage), AWS Athena (optional), SQLite (local metadata index), RSpec
 
 ## Key commands
 - `docker compose up --build` — run up locally in docker container
