@@ -83,22 +83,25 @@ Replace the current sample-data HTML search flow with a real multi-file log sear
 ## Implementation Steps
 1. Add retention config defaults (to `config/application.rb`) and any environment/test overrides needed for predictable specs.
 2. Add route `GET /search.json`
-3. Create `SearchController` with parameter validation, error mapping, and JSON rendering.
-4. Add `LogFileSelector` to list candidate files and apply interval-overlap logic.
-5. Add `LogFileReader` to stream `.json.gz` files safely and emit normalized entries with file and line metadata.
-6. Replace or heavily refactor `LogSearch` with orchestration + filtering + deterministic sort.
-7. Add pagination and `page` param to `LogSearch`.
-8. Add query matching and deterministic sort logic across all files.
-9. Add pagination logic with `PAGE_SIZE = 50` and support for out-of-range pages.
-10. Remove reliance on `db/sample_logs.json` from the backend search path; keep `/logs` only if the existing HTML page still needs to remain for manual use.
-11. Add fixture datasets under a stable test location and wire specs to copy or point them into `tmp/data`:
+3. Rewrite `app/views/logs/index.html.haml` with new `form_with` URL and new fields `q/from/to/page`.
+4. Rewrite `app/controllers/logs_controller.rb`: leave only form rendering. `LogSearch` call can be removed.
+5. Create `SearchController` with parameter validation, error mapping, and JSON rendering.
+6. Add `LogFileSelector` to list candidate files and apply interval-overlap logic.
+7. Add `LogFileReader` to stream `.json.gz` files safely and emit normalized entries with file and line metadata.
+8. Replace or heavily refactor `LogSearch` with orchestration + filtering + deterministic sort.
+9. Add pagination and `page` param to `LogSearch`.
+10. Add query matching and deterministic sort logic across all files.
+11. Add pagination logic with `PAGE_SIZE = 50` and support for out-of-range pages.
+12. Remove reliance on `db/sample_logs.json` from the backend search path.
+13. Update or remove old specs.
+15. Add fixture datasets under a stable test location and wire specs to copy or point them into `tmp/data`:
   - spec/fixtures/live_small/...
   - spec/fixtures/corrupted_one_file/...
-12. Add specs:
+16. Add specs:
   - spec/requests/search_spec.rb
   - spec/models/log_file_selector_spec.rb
   - spec/models/log_file_reader_spec.rb
-13. Update `README.md`: add info about config.x.log_reader.retention_start / retention_end, and API contract for /search.json
+17. Update `README.md`: add info about config.x.log_reader.retention_start / retention_end, and API contract for /search.json
 
 ## Test Plan
 
